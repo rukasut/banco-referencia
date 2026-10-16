@@ -284,7 +284,7 @@ const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 const TABLE = 'referencias';
 const BUCKET = 'referencias-imagens';
 
-const CATEGORIAS = ['IA / Automação','Produto','Design Gráfico','Ux/Ui','Ideias Video','Edição','Adobe Photoshop','Adobe After Effects','Adobe Premiere','Adobe Illustrator','Prompts Imagens','Prompts Vídeo'];
+const CATEGORIAS = ['IA / Automação','Produto','Design Gráfico','Ux/Ui','Ideias Video','Edição','Adobe Photoshop','Adobe After Effects','Adobe Premiere','Adobe Illustrator','Prompts Imagens','Prompts Vídeo','DaVinci Resolve','Configuração de Câmera','Games','Animes'];
 
 let allRefs = [];
 let currentView = localStorage.getItem('refView') || 'category';
@@ -328,7 +328,9 @@ async function carregarRefs() {
 
 function buildCategoriaSelect() {
   const sel = document.getElementById('fCategoria');
-  sel.innerHTML = '<option value="">Selecionar...</option>' + CATEGORIAS.map(c => `<option value="${c}">${c}</option>`).join('');
+  // inclui categorias que já existem no banco, pra editar um item não apagar a categoria dele
+  const cats = [...new Set([...CATEGORIAS, ...allRefs.map(r => r.categoria).filter(Boolean)])];
+  sel.innerHTML = '<option value="">Selecionar...</option>' + cats.map(c => `<option value="${c}">${c}</option>`).join('');
 }
 
 // ── VIEW ───────────────────────────────────────────────
