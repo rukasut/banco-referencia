@@ -318,7 +318,13 @@ async function uploadImage(file, id) {
 // ── CARREGAR ───────────────────────────────────────────
 async function carregarRefs() {
   try {
-    allRefs = await api(`${TABLE}?select=*&order=created_at.desc`) || [];
+    // o Supabase devolve no máximo 1000 linhas por consulta, então busca em páginas
+    allRefs = [];
+    for (let offset = 0; ; offset += 1000) {
+      const page = await api(`${TABLE}?select=*&order=created_at.desc&offset=${offset}&limit=1000`) || [];
+      allRefs = allRefs.concat(page);
+      if (page.length < 1000) break;
+    }
     buildCategoriaSelect();
     renderAll();
   } catch (e) {
